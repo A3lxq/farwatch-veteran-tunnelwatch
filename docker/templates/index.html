@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head><title>Northbeacon SOC -- DNS Query Log</title></head>
+<body>
+<h1>Northbeacon Security Operations -- Tunnel Watch Triage</h1>
+<p>A synthetic DNS query log covering a quiet overnight window is available
+at <a href="/dns.log">/dns.log</a>. Work through the questions
+below in order; each correct answer reveals that step's flag.
+Submit each flag on the platform's own challenge page, not here.</p>
+
+<form id="forms"></form>
+<div id="results"></div>
+
+<script>
+const questions = {{ questions | tojson }};
+const container = document.getElementById("forms");
+for (const [n, text] of Object.entries(questions)) {
+  const div = document.createElement("div");
+  div.innerHTML = `
+    <p><b>Q${n}.</b> ${text}</p>
+    <input type="text" id="input-${n}" size="60">
+    <button type="button" onclick="submitAnswer(${n})">Submit</button>
+    <span id="result-${n}"></span>
+    <hr>
+  `;
+  container.appendChild(div);
+}
+
+async function submitAnswer(n) {
+  const value = document.getElementById(`input-${n}`).value;
+  const body = new URLSearchParams();
+  body.append("answer", value);
+  const resp = await fetch(`/answer/${n}`, { method: "POST", body });
+  const data = await resp.json();
+  const span = document.getElementById(`result-${n}`);
+  if (data.correct) {
+    span.textContent = ` Correct -- flag: ${data.flag}`;
+  } else {
+    span.textContent = " Not quite.";
+  }
+}
+</script>
+</body>
+</html>
