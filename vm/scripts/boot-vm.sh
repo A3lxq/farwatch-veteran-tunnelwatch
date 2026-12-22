@@ -13,7 +13,7 @@ SEED="seed/seed.img"
 PIDFILE="disks/vm.pid"
 MONITOR="disks/monitor.sock"
 LOG="logs/vm-console.log"
-SSH_PORT=2211
+SSH_PORT=2243
 
 if [ ! -f "$DISK" ] || [ ! -f "$SEED" ]; then
   echo "Missing $DISK or $SEED. Run ./scripts/create-disk.sh first." >&2
